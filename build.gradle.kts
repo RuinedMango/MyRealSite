@@ -82,7 +82,9 @@ tasks.register<Exec>("frontendBuild") {
     outputs.dir(frontendAssets)
 
     workingDir(frontendDir)
-    commandLine("bun", "run", "build")
+    // Run Vite on Bun instead of the shebang's `node`. This keeps the build
+    // working on machines whose system Node is older than Vite 8 supports.
+    commandLine("bun", "--bun", "run", "build")
 }
 
 tasks.register<Exec>("frontendCheck") {

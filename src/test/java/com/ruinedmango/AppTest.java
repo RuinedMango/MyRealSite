@@ -33,6 +33,7 @@ class AppTest {
             assertTrue(body.contains("id=\"about\""), "about section should exist");
             assertTrue(body.contains("id=\"contact\""), "contact section should exist");
             assertTrue(body.contains("MyRealSite"), "featured project should render");
+            assertTrue(body.contains("https://ruinedmango.itch.io/"), "itch.io profile should be linked");
         });
     }
 

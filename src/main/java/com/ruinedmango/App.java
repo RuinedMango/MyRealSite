@@ -2,6 +2,7 @@ package com.ruinedmango;
 
 import com.ruinedmango.guestbook.GuestbookEntry;
 import com.ruinedmango.guestbook.GuestbookRepository;
+import com.ruinedmango.project.ProjectCatalog;
 import gg.jte.ContentType;
 import gg.jte.TemplateEngine;
 import gg.jte.resolve.DirectoryCodeResolver;
@@ -80,7 +81,10 @@ public class App {
     }
 
     private void index(Context ctx) {
-        ctx.render("index.jte", Map.of("dev", dev));
+        ctx.render("index.jte", Map.of(
+                "dev", dev,
+                "projects", ProjectCatalog.projects()
+        ));
     }
 
     private void guestbookPage(Context ctx) {
